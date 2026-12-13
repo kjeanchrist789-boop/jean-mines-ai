@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEAN MINES AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px 0}
+h1{color:#35d6a0;font-size:29px}
+p{color:#aab5c7}
+.panel{background:#121d30;border:1px solid #263851;border-radius:16px;padding:18px;margin:18px 0}
+label{display:block;margin:14px 0 8px}
+select,button{width:100%;padding:14px;border-radius:10px;font-size:16px}
+select{background:#0a1425;color:white;border:1px solid #40516c}
+button{background:#087f61;color:white;border:0;font-weight:bold;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
+.cell{aspect-ratio:1;background:#253650;border-radius:9px;display:grid;place-items:center;font-size:20px}
+.result{color:#35d6a0;font-size:25px;font-weight:bold}
+small{color:#91a1b8}
+</style>
+</head>
+<body>
+<header>
+<h1>💎 JEAN MINES AI</h1>
+<p>Assistant d'analyse des probabilités</p>
+</header>
+
+<div class="panel">
+<h2>⚙️ Configuration</h2>
+<label>Nombre de mines</label>
+<select id="mines">
+<option>1</option><option>2</option><option>3</option>
+<option selected>5</option><option>7</option>
+<option>10</option><option>15</option>
+<option>20</option><option>24</option>
+</select>
+<label>Nombre de cases à choisir</label>
+<select id="cases">
+<option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option>
+</select>
+<button onclick="analyser()">ANALYSER LES PROBABILITÉS</button>
+</div>
+
+<div class="panel">
+<h2>📊 Résultat de l'analyse</h2>
+<p>Probabilité que toutes les cases choisies soient sans mine :</p>
+<div class="result" id="result">-- %</div>
+<p id="risk">Configure tes paramètres pour commencer.</p>
+<small>Calcul mathématique théorique, pas une prédiction des cases gagnantes.</small>
+</div>
+
+<div class="panel">
+<h2>🎮 Grille de démonstration</h2>
+<p>25 cases — aucune case n'est une prédiction réelle.</p>
+<div class="grid" id="grid"></div>
+<button onclick="grille()">Afficher une nouvelle grille de démonstration</button>
+</div>
+
+<div class="panel">
+<h2>🧠 JEAN MINES AI</h2>
+<p>Le système calcule les probabilités et explique les risques. Les résultats d'une partie précédente ne permettent pas de connaître les mines de la prochaine partie.</p>
+</div>
+
+<script>
+function analyser(){
+ let m=Number(document.getElementById('mines').value);
+ let k=Number(document.getElementById('cases').value);
+ let p=1;
+ for(let i=0;i<k;i++){
+   p*= (25-m-i)/(25-i);
+ }
+ let pct=p*100;
+ document.getElementById('result').textContent=pct.toFixed(2)+' %';
+ document.getElementById('risk').textContent=
+ 'Risque théorique de toucher au moins une mine : '+(100-pct).toFixed(2)+' %.';
+}
+function grille(){
+ let g=document.getElementById('grid');
+ g.innerHTML='';
+ for(let i=0;i<25;i++){
+   let c=document.createElement('div');
+   c.className='cell';
+   c.textContent='?';
+   g.appendChild(c);
+ }
+}
+grille();
+analyser();
+</script>
+</body>
+</html>
